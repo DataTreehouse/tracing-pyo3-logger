@@ -11,6 +11,15 @@ pub struct PythonLogMakeWriter {
     logging: Arc<Py<PyModule>>,
 }
 
+impl PythonLogMakeWriter {
+    pub fn new(py: Python<'_>) -> PyResult<Self> {
+        let logging = py.import("logging")?.unbind();
+        Ok(Self {
+            logging: logging.into(),
+        })
+    }
+}
+
 impl<'a> MakeWriter<'a> for PythonLogMakeWriter {
     type Writer = SimplePyLogWriter;
 
