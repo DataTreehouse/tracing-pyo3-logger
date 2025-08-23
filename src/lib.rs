@@ -6,6 +6,16 @@ use pyo3::prelude::*;
 use pyo3::types::PyTuple;
 use tracing::Metadata;
 use tracing_subscriber::fmt::MakeWriter;
+use tracing_subscriber::util::SubscriberInitExt;
+
+pub fn init_log() -> PyResult<()> {
+    Python::with_gil(|py| {
+        let make_writer = PythonLogMakeWriter::new(py)?;
+        let subscriber = tracing_subscriber::fmt().with_writer(make_writer).finish();
+        subscriber.init();
+        Ok(())
+    })
+}
 
 pub struct PythonLogMakeWriter {
     logging: Arc<Py<PyModule>>,
