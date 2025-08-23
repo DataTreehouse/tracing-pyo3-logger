@@ -1,5 +1,5 @@
 [package]
-name = "pyo3-log"
+name = "tracing-pyo3-logger"
 version = "0.1.0"
 authors = ["Daniel Olsen <daniel.olsen99@gmail.com>"]
 description = "tracing layer from pyo3 native extension to python"
