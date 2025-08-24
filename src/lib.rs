@@ -11,7 +11,12 @@ use tracing_subscriber::util::SubscriberInitExt;
 pub fn init_log() -> PyResult<()> {
     Python::with_gil(|py| {
         let make_writer = PythonLogMakeWriter::new(py)?;
-        let subscriber = tracing_subscriber::fmt().with_writer(make_writer).finish();
+        let subscriber = tracing_subscriber::fmt()
+            .with_writer(make_writer)
+            .with_target(false)
+            .with_level(false)
+            .without_time()
+            .finish();
         subscriber.init();
         Ok(())
     })
