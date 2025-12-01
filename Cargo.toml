@@ -29,4 +29,4 @@ pyo3 = { version = ">=0.23, <0.26", default-features = false, features = ["auto-
 
 # `pyo3-macros` is lying about the minimal version for its `syn` dependency.
 # Because we're testing with `-Zminimal-versions`, we need to explicitly set it here.
-syn = "~2.0.52"
+syn = "~2.0.111"
